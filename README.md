@@ -16,11 +16,11 @@ writes `/output/<id>/image.png`, lossless and as small as possible:
 1. **Decode** the stored PNG to RGBA.
 2. **Try every lossless form** the image can take — palette (≤256 colours),
    grey, grey+alpha, RGB, RGBA, RGB/grey with a tRNS transparent key — each
-   with several per-row filter strategies (fixed filters, minimum-sum,
-   fewest-pairs, per-row brute force weighed by real zlib cost), and keep the
-   form whose filtered data compresses smallest.
+   with several per-row filter plans (one fixed filter, least signed-sum,
+   fewest repeated byte pairs, per-row brute force priced by a real zlib
+   level 1 pass), and keep the form whose filtered data compresses smallest.
 3. **Re-encode** the winner's filtered data with our own zopfli-style
-   deflate: LZ77 hash chains, optimal parsing over two cost iterations,
+   deflate: LZ77 hash chains, optimal parsing over two cost passes,
    length-limited dynamic Huffman per 256 KiB block (fixed blocks when they
    win), falling back to zlib level 9 whenever it is smaller.
 
