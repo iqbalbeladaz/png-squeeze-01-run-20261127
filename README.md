@@ -31,7 +31,7 @@ directories. Node 22, built-ins only, erasable TypeScript only.
 ## Practice score
 
 **714,652 / 1,000,000** on the kit's practice set (8/8 instances answered,
-two executions byte-identical), vs the house baseline fixed-paeth — see below:
+two executions byte-identical). The house baseline fixed-paeth scores 420,399 on the same practice set, so this entry beats it by 294,253 points:
 
 | instance | points (×1000) |
 | --- | --- |
